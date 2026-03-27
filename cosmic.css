@@ -1,0 +1,568 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050510;
+    color: #eaeaff;
+    font-family: 'Cormorant Garamond', serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: url('https://www.transparenttextures.com/patterns/stardust.png');
+    animation: moveStars 120s linear infinite;
+    opacity: 0.8;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes moveStars {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 1000px 1000px;
+    }
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(46, 22, 132, 0.452), transparent 60%), radial-gradient(circle at top left, rgba(46, 22, 132, 0.452), transparent 70%), radial-gradient(circle at bottom right, rgba(163, 4, 97, 0.354), transparent 80%);
+    z-index: -2;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    position: sticky;
+    top: 0;
+    background: transparent;
+    border-bottom: 1px solid #7b61ff;
+    z-index: 100;
+}
+
+.nav-logo {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.nav-logo span {
+    color: #7b61ff;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-size: 15px;
+    opacity: 0.8;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: #00d4ff;
+    opacity: 1;
+}
+
+.nav-coords {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: #aaa;
+}
+
+#hero {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px;
+}
+
+.hero-title {
+    font-size: clamp(40px, 8vw, 80px);
+    margin-bottom: 20px;
+}
+
+.glow-text {
+    color: #7b61ff;
+    text-shadow: 0 0 15px #7b61ff;
+}
+
+.hero-sub {
+    max-width: 600px;
+    margin: auto;
+    opacity: 0.8;
+}
+
+.hero-cta {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn-cosmos {
+    padding: 12px 25px;
+    background: #7b61ff;
+    color: white;
+    border-radius: 30px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.btn-cosmos:hover {
+    box-shadow: 0 0 10px #7b61ff;
+}
+
+.btn-ghost-cosmos {
+    padding: 12px 25px;
+    border: 1px solid #7b61ff;
+    border-radius: 30px;
+    font-size: 14px;
+}
+
+section {
+    padding: 80px 10%;
+}
+
+.sec-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #7b61ff;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.sec-title {
+    font-size: 42px;
+    margin-bottom: 30px;
+}
+
+.sec-title em {
+    font-style: italic;
+    color: #00d4ff;
+}
+
+.theorems-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.theorem-card {
+    background: #0d0d24;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #1a1a3a;
+    transition: .3s;
+}
+
+.theorem-card:hover {
+    transform: translateY(-5px);
+}
+
+.theorem-formula {
+    font-size: 28px;
+    margin: 10px 0;
+    color: #00d4ff;
+}
+
+.facts-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+}
+
+.big-quote {
+    font-size: 22px;
+    font-style: italic;
+}
+
+.fact-item {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.fact-num {
+    font-size: 30px;
+    color: #7b61ff;
+}
+
+.objects-scroll {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.obj-card {
+    min-width: 200px;
+    background: #0d0d24;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.obj-planet {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    background: #888;
+}
+
+.planet-mercury {
+    background-image: url(https://tse4.mm.bing.net/th/id/OIP.hQjkmhIKTSQU3plToChF0gHaEK?rs=1&pid=ImgDetMain&o=7&rm=3);
+    background-position: center;
+}
+
+.planet-venus {
+    background-image: url(https://cdn.mos.cms.futurecdn.net/pR9pCBjB7tcodWJow8XVGU-1024-80.jpg);
+    background-position: center;
+}
+
+.planet-earth {
+    background-image: url(https://i.pinimg.com/originals/b6/18/4a/b6184a1289bbd01c2cb93dd70610d6b6.jpg);
+    background-position: center;
+}
+
+.planet-mars {
+    background-image: url(https://tse1.explicit.bing.net/th/id/OIP.AhOK-jKFOm8BEaUO2PywBgHaHa?w=1024&h=1024&rs=1&pid=ImgDetMain&o=7&rm=3);
+    background-size: contain;
+}
+
+.planet-jupiter {
+    background-image: url(data:image/webp;base64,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);
+    background-position: center;
+}
+
+.planet-saturn {
+    background-image: url(https://img.freepik.com/premium-photo/saturn-planet-with-stunning-rings-deep-space_887930-1326.jpg);
+    background-position: center;
+}
+
+.planet-uranus {
+    background-image: url(data:image/webp;base64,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);
+    background-position: 50%;
+}
+
+.planet-neptune {
+    background-image: url(https://i.ytimg.com/vi/RGKGbkQg8X0/hqdefault.jpg);
+    background-position: center;
+}
+
+.timeline-track {
+    display: grid;
+    gap: 30px;
+}
+
+.tl-item {
+    background: #0d0d24;
+    padding: 25px;
+    border-radius: 10px;
+    border-left: 3px solid #7b61ff;
+}
+
+.tl-year {
+    font-family: 'Share Tech Mono', monospace;
+    color: #00d4ff;
+    margin-bottom: 5px;
+}
+
+#cta-section {
+    text-align: center;
+    background: transparent;
+}
+
+.cta-title {
+    font-size: 42px;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #00d4ff, #7b61ff);
+    background-clip: text;
+    color: transparent;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #00d4ff, #7b61ff);
+    background-clip: text;
+    color: transparent;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.cta-sub {
+    max-width: 500px;
+    margin: 0 auto 30px;
+    opacity: 0.8;
+}
+
+footer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    padding: 60px 10%;
+    background: #050510;
+    border-top: 1px solid #1a1a3a;
+}
+
+.footer-logo {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.footer-logo span {
+    color: #7b61ff;
+}
+
+.footer-col ul {
+    list-style: none;
+    margin-top: 10px;
+}
+
+.footer-col li {
+    margin-bottom: 8px;
+    opacity: .8;
+}
+
+.footer-col a:hover {
+    color: #00d4ff;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #1a1a3a;
+    font-size: 14px;
+    opacity: .7;
+}
+
+.tl-item:hover {
+    transform: translateX(5%);
+    transform: scale(1.05);
+}
+
+#AJ {
+    font-size: 20px;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #00d4ff, #7b61ff);
+    background-clip: text;
+    color: transparent;
+    font-family: 'Cormorant Garamond', serif;
+    text-shadow: 0 0 10px #7b61ff;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 400px;
+    height: 1em;
+    padding: 100px 0px 0px 0px;
+}
+
+.switch span {
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 100%;
+    opacity: 0;
+    color: #7b61ff;
+    text-shadow: 0 0 15px #7b61ff;
+}
+
+.switch span:nth-child(1) {
+    animation: change 8s infinite;
+}
+
+.switch span:nth-child(2) {
+    animation: change 8s infinite 4s;
+}
+
+@keyframes change {
+    0% {
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    45% {
+        opacity: 1;
+    }
+    55% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+.theorem-card {
+    position: relative;
+    width: 300px;
+    padding: 20px;
+    background: rgba(123, 97, 255, 0.15);
+    backdrop-filter: blur(50px);
+    -webkit-backdrop-filter: blur(50px);
+    border-radius: 20px;
+    border: 1px solid rgba(123, 97, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(123, 97, 255, 0.4);
+    color: #7b61ff;
+}
+
+.obj-card {
+    position: relative;
+    background: rgba(123, 97, 255, 0.15);
+    backdrop-filter: blur(50px);
+    -webkit-backdrop-filter: blur(50px);
+    border-radius: 20px;
+    border: 1px solid rgba(123, 97, 255, 0.3);
+    box-shadow: 0 8px 18px rgba(123, 97, 255, 0.4);
+    color: #7b61ff;
+}
+
+.obj-card:hover {
+    transform: scale(1.2);
+    height: fit-content;
+    width: fit-content;
+    position: relative;
+    background: rgba(2, 10, 86, 0.15);
+    backdrop-filter: blur(50px);
+    -webkit-backdrop-filter: blur(50px);
+    border-radius: 20px;
+    border: 1px solid rgba(7, 12, 114, 0.3);
+    box-shadow: 0 8px 18px rgba(5, 23, 160, 0.4);
+    color: #bbdce2;
+}
+
+
+/* =================== RESPONSIVE UPDATES =================== */
+
+
+/* Make hero section text scale */
+
+#hero {
+    padding: 30px 5%;
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+}
+
+.hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+}
+
+
+/* Nav adjustments for mobile */
+
+@media screen and (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 5%;
+    }
+    .nav-links {
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+    }
+    .nav-logo {
+        text-align: center;
+    }
+}
+
+
+/* Timeline items stack */
+
+@media screen and (max-width: 768px) {
+    .timeline-track {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+
+/* Object scroll adjustments */
+
+@media screen and (max-width: 600px) {
+    .objects-scroll {
+        gap: 15px;
+        padding-bottom: 5px;
+    }
+    .obj-card {
+        min-width: 150px;
+        padding: 15px;
+    }
+    .obj-planet {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+
+/* Theorem cards scale on small screens */
+
+@media screen and (max-width: 600px) {
+    .theorem-card {
+        width: 90%;
+        margin: auto;
+        font-size: clamp(0.8rem, 2vw, 1rem);
+    }
+}
+
+
+/* Footer responsive */
+
+@media screen and (max-width: 768px) {
+    footer {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 40px 5%;
+    }
+}
+
+
+/* CTA section responsive */
+
+@media screen and (max-width: 600px) {
+    .cta-title {
+        font-size: clamp(2rem, 6vw, 3rem);
+    }
+    .cta-sub {
+        font-size: clamp(0.9rem, 2.2vw, 1.1rem);
+    }
+}
+
+
+/* Smooth object scroll hides scrollbar on mobile */
+
+.objects-scroll::-webkit-scrollbar {
+    display: none;
+}

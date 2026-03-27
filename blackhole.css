@@ -1,0 +1,315 @@
+/* Reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.blackhole {
+    background: radial-gradient(circle at center, #000000 20%, #020214 100%);
+    overflow-x: hidden;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+
+/* Hero Section */
+
+.hero {
+    min-height: 100vh;
+    /* prevents blank space on mobile */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+}
+
+
+/* Stars Background */
+
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* ensures full coverage without scroll */
+    background: url('https://www.transparenttextures.com/patterns/stardust.png');
+    background-size: cover;
+    animation: moveStars 120s linear infinite;
+    opacity: 0.8;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes moveStars {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 1000px 1000px;
+    }
+}
+
+
+/* Blackhole Core */
+
+.blackhole-core {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, #000 25%, #0d001a 40%, #5a00ff 55%, #ff00cc 70%, rgba(255, 0, 200, 0.25) 85%, transparent 100%);
+    box-shadow: 0 0 80px #5a00ff, 0 0 160px #ff00cc, 0 0 250px rgba(255, 0, 200, 0.4);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: spin 12s linear infinite, pulse 4s ease-in-out infinite;
+    transition: transform 0.3s;
+}
+
+@keyframes spin {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        box-shadow: 0 0 80px #5a00ff, 0 0 160px #ff00cc;
+    }
+    25% {
+        box-shadow: 0 0 120px #4a023b, 0 0 220px #1c024c;
+    }
+    40% {
+        box-shadow: 0 0 120px #630450, 0 0 220px #5a00ff;
+    }
+    50% {
+        box-shadow: 0 0 120px #ff00cc, 0 0 220px #5a00ff;
+    }
+    60% {
+        box-shadow: 0 0 120px #3c0230, 0 0 220px #5a00ff;
+    }
+    75% {
+        box-shadow: 0 0 120px #ff00cc, 0 0 220px #5a00ff;
+    }
+}
+
+.blackhole-core:hover {
+    transform: translate(-50%, -50%) scale(1.4);
+}
+
+.hero h1 {
+    font-size: 60px;
+    z-index: 2;
+    transition: transform 0.3s, color 0.3s;
+}
+
+.hero h1:hover {
+    transform: scale(1.5);
+    color: #7b61ff;
+}
+
+.hero p {
+    opacity: 0.7;
+    z-index: 2;
+}
+
+.content {
+    padding: 80px 10%;
+    display: grid;
+    gap: 30px;
+}
+
+.card {
+    background: rgba(20, 20, 40, 0.6);
+    border: 1px solid #5a00ff;
+    padding: 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.back-btn {
+    display: block;
+    text-align: center;
+    margin: 40px;
+    color: #7b61ff;
+}
+
+nav {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    padding: 20px 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 100;
+}
+
+.nav-left {
+    font-size: 28px;
+    color: #ff00cc;
+    transform: translateX(-30%);
+    transition: transform 0.3s, color 0.3s;
+}
+
+.nav-left:hover {
+    transform: translateX(-30%) scale(1.2);
+    color: #ff66ff;
+    cursor: pointer;
+}
+
+.nav-center {
+    font-size: 28px;
+    color: #ff00cc;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: pointer;
+    transition: transform 0.3s, color 0.3s;
+}
+
+.nav-center:hover {
+    transform: translateX(-50%) scale(1.2);
+    color: #ff66ff;
+}
+
+.nav-links li {
+    display: inline-block;
+    margin-left: 30px;
+}
+
+.nav-links li a {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.nav-links li a:hover {
+    color: #ff00cc;
+}
+
+#BUTTON {
+    display: block;
+    margin: 20px auto;
+    padding: 10px 25px;
+    font-size: 16px;
+    background: radial-gradient(circle at center, rgba(46, 22, 132, 0.8), rgba(90, 0, 255, 0.8), rgba(255, 0, 204, 0.6));
+    color: white;
+    border: 2px solid #ff00cc;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#BUTTON:hover {
+    background: radial-gradient(circle at center, rgba(255, 0, 204, 0.8), rgba(90, 0, 255, 0.8), rgba(46, 22, 132, 0.6));
+    color: #000;
+    border-color: #5a00ff;
+    transform: scale(1.05);
+}
+
+@media (max-width: 1024px) {
+    .hero h1 {
+        font-size: 48px;
+    }
+    .blackhole-core {
+        width: 220px;
+        height: 220px;
+    }
+    .content {
+        padding: 60px 8%;
+    }
+    nav {
+        padding: 15px 5%;
+    }
+    .nav-left,
+    .nav-center {
+        font-size: 24px;
+    }
+    .nav-links li {
+        margin-left: 20px;
+    }
+    #BUTTON {
+        padding: 10px 20px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 38px;
+    }
+    .blackhole-core {
+        width: 180px;
+        height: 180px;
+    }
+    .content {
+        padding: 50px 6%;
+        gap: 20px;
+    }
+    .card {
+        padding: 20px;
+    }
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .nav-left,
+    .nav-center {
+        transform: none;
+        font-size: 20px;
+    }
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    #BUTTON {
+        padding: 8px 18px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 28px;
+    }
+    .blackhole-core {
+        width: 140px;
+        height: 140px;
+    }
+    .content {
+        padding: 40px 5%;
+        gap: 15px;
+    }
+    .card {
+        padding: 15px;
+        font-size: 14px;
+    }
+    .nav-left,
+    .nav-center {
+        font-size: 16px;
+        text-align: center;
+    }
+    .nav-links li {
+        margin-left: 10px;
+    }
+    #BUTTON {
+        padding: 6px 15px;
+        font-size: 13px;
+    }
+}
